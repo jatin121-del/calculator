@@ -1,0 +1,259 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Age Calculator | Jatin Kumar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #0a0a0f;
+      font-family: 'DM Mono', monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .card {
+      background: #12121a;
+      border: 1px solid #1e1e2e;
+      border-radius: 20px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.3rem;
+    }
+    h1 span { color: #7c6dfa; }
+
+    .subtitle {
+      color: #6b6880;
+      font-size: 0.78rem;
+      margin-bottom: 2rem;
+    }
+
+    label {
+      display: block;
+      color: #6b6880;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      background: #0a0a0f;
+      border: 1px solid #1e1e2e;
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      color: #e8e6f0;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.95rem;
+      outline: none;
+      margin-bottom: 1.2rem;
+      transition: border-color 0.3s;
+    }
+    input[type="date"]:focus { border-color: #7c6dfa; }
+
+    button {
+      width: 100%;
+      background: #7c6dfa;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+    button:hover { background: #6a5de8; transform: translateY(-2px); }
+    button:active { transform: translateY(0); }
+
+    .result {
+      margin-top: 1.5rem;
+      background: #0a0a0f;
+      border: 1px solid #1e1e2e;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: none;
+    }
+    .result.show { display: block; }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .result-box {
+      background: #12121a;
+      border: 1px solid #1e1e2e;
+      border-radius: 10px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .result-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #7c6dfa;
+      display: block;
+      letter-spacing: -0.03em;
+    }
+    .result-label {
+      font-size: 0.7rem;
+      color: #6b6880;
+      margin-top: 0.2rem;
+    }
+
+    .result-extra {
+      font-size: 0.78rem;
+      color: #6b6880;
+      line-height: 1.8;
+      border-top: 1px solid #1e1e2e;
+      padding-top: 1rem;
+    }
+    .result-extra span { color: #e8e6f0; }
+
+    .error {
+      margin-top: 1rem;
+      color: #fa6d8a;
+      font-size: 0.8rem;
+      display: none;
+    }
+    .error.show { display: block; }
+
+    .made-by {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: #6b6880;
+      font-size: 0.72rem;
+      font-family: 'Syne', sans-serif;
+    }
+    .made-by span { color: #7c6dfa; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Age <span>Calculator</span></h1>
+    <p class="subtitle">// Enter your date of birth</p>
+
+    <label>Date of Birth</label>
+    <input type="date" id="dob" max=""/>
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <p class="error" id="error">⚠️ Please select a valid date of birth!</p>
+
+    <div class="result" id="result">
+      <div class="result-grid">
+        <div class="result-box">
+          <span class="result-num" id="years">0</span>
+          <div class="result-label">Years</div>
+        </div>
+        <div class="result-box">
+          <span class="result-num" id="months">0</span>
+          <div class="result-label">Months</div>
+        </div>
+        <div class="result-box">
+          <span class="result-num" id="days">0</span>
+          <div class="result-label">Days</div>
+        </div>
+      </div>
+      <div class="result-extra">
+        🗓️ Total days lived: <span id="totalDays">0</span><br>
+        ⏰ Total hours lived: <span id="totalHours">0</span><br>
+        🎂 Next birthday in: <span id="nextBirthday">0</span> days
+      </div>
+    </div>
+
+    <p class="made-by">Built by <span>Jatin Kumar</span></p>
+  </div>
+
+  <script>
+    // Set max date to today
+    document.getElementById('dob').max = new Date().toISOString().split('T')[0];
+
+    function calculateAge() {
+      var dob = document.getElementById('dob').value;
+      var error = document.getElementById('error');
+      var result = document.getElementById('result');
+
+      // Hide previous results
+      error.classList.remove('show');
+      result.classList.remove('show');
+
+      // Check if date is selected
+      if (!dob) {
+        error.classList.add('show');
+        return;
+      }
+
+      var birthDate = new Date(dob);
+      var today = new Date();
+
+      // Check future date
+      if (birthDate > today) {
+        error.classList.add('show');
+        return;
+      }
+
+      // Calculate years
+      var years = today.getFullYear() - birthDate.getFullYear();
+      var months = today.getMonth() - birthDate.getMonth();
+      var days = today.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months--;
+        var prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      // Total days
+      var totalDays = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
+      var totalHours = totalDays * 24;
+
+      // Next birthday
+      var nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+      if (nextBirthday <= today) {
+        nextBirthday.setFullYear(today.getFullYear() + 1);
+      }
+      var daysToNextBirthday = Math.ceil((nextBirthday - today) / (1000 * 60 * 60 * 24));
+
+      // Show results
+      document.getElementById('years').textContent = years;
+      document.getElementById('months').textContent = months;
+      document.getElementById('days').textContent = days;
+      document.getElementById('totalDays').textContent = totalDays.toLocaleString();
+      document.getElementById('totalHours').textContent = totalHours.toLocaleString();
+      document.getElementById('nextBirthday').textContent = daysToNextBirthday;
+
+      result.classList.add('show');
+    }
+  </script>
+
+</body>
+</html>
